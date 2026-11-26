@@ -53,24 +53,35 @@ cd bigdata_project
 
 ### 6.3. Récupération du dataset
 
-Télécharger le dataset depuis Kaggle, extraire l'archive et récupérer les fichiers `hour.csv` et `day.csv`.
+Télécharger le dataset depuis Kaggle et placer les fichiers
+`day.csv` et `hour.csv` dans le dossier `data/raw/`.
 
-### 6.4. Installation des dépendances
+```bash
+mkdir -p data/raw
+```
+Après avoir importé les fichiers :
+
+### 6.4. Ingestion des données — Bronze
+
+```bash
+export LAB_BUCKET_NAME="$KUBERNETES_NAMESPACE"
+export BRONZE_PATH="s3://$LAB_BUCKET_NAME/bigdata_project/bronze"
+
+aws s3 cp data/raw/day.csv "$BRONZE_PATH/day.csv"
+aws s3 cp data/raw/hour.csv "$BRONZE_PATH/hour.csv"
+
+aws s3 ls "$BRONZE_PATH/" --recursive --human-readable --summarize
+```
+
+
+### 6.5. Nettoyage et transformation — Silver
 
 
 
-### 6.5. Ingestion des données — Bronze
+### 6.6. Agrégation et analyse — Gold
 
 
 
-### 6.6. Nettoyage et transformation — Silver
-
-
-
-### 6.7. Agrégation et analyse — Gold
-
-
-
-### 6.8. Redémarrage et réexécution du pipeline
+### 6.7. Redémarrage et réexécution du pipeline
 
 
