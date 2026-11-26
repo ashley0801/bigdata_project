@@ -73,10 +73,24 @@ aws s3 cp data/raw/hour.csv "$BRONZE_PATH/hour.csv"
 aws s3 ls "$BRONZE_PATH/" --recursive --human-readable --summarize
 ```
 
-
 ### 6.5. Nettoyage et transformation — Silver
 
+#### Validation de la connexion Spark à S3
 
+Le fichier `src/spark_session.py` centralise la configuration de Spark, l'authentification S3 et les chemins des couches Bronze, Silver et Gold.
+
+Depuis la racine du projet, exécuter :
+
+```bash
+spark-submit --master "local[*]" src/test_connexion.py
+```
+
+Le programme vérifie l'accès aux données Bronze et le nombre d'observations :
+
+- `hour.csv` : 17 379 observations.
+- `day.csv` : 731 observations.
+
+Preuve d'exécution : `evidence/02_connexion_spark_s3.png`.
 
 ### 6.6. Agrégation et analyse — Gold
 
