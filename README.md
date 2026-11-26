@@ -14,6 +14,7 @@
 - Gestion des versions : Git et GitHub
 - Dépendances et outils complémentaires : 
 
+
 ## 3. Dataset
 
 - **Nom :** Bike Sharing in Washington D.C. Dataset
