@@ -1,18 +1,18 @@
-# Analyse Gold : demande selon le comportement des utilisateurs selon bronze
+# Analyse Gold : demande selon le comportement des utilisateurs 
 
 def user_behavior(spark):
     return spark.sql("""
         WITH behavior_stats AS (
-            SELECT hr AS hour, weekday, workingday, holiday,
-                COUNT(*) AS observations, SUM(cnt) AS total_rentals,
-                ROUND(AVG(cnt), 2) AS avg_rentals, MIN(cnt) AS min_rentals,
-                MAX(cnt) AS max_rentals, ROUND(STDDEV(cnt), 2) AS std_rentals
+            SELECT hour, weekday_code, weekday_name, is_working_day, is_holiday, day_type,
+                COUNT(*) AS observations, SUM(total_rentals) AS total_rentals,
+                ROUND(AVG(total_rentals), 2) AS avg_rentals, MIN(total_rentals) AS min_rentals,
+                MAX(total_rentals) AS max_rentals, ROUND(STDDEV(total_rentals), 2) AS std_rentals
             FROM bike_hour
-            GROUP BY hr, weekday, workingday, holiday
+            GROUP BY hour, weekday_code, weekday_name, is_working_day, is_holiday, day_type
         )
-        SELECT *, 
-        DENSE_RANK() OVER (PARTITION BY weekday, workingday, holiday ORDER BY avg_rentals DESC) 
-        AS demand_rank
+        SELECT *,
+            DENSE_RANK() OVER (PARTITION BY weekday_code, is_working_day, is_holiday 
+            ORDER BY avg_rentals DESC) AS demand_rank
         FROM behavior_stats
-        ORDER BY weekday, workingday, holiday, hour
+        ORDER BY weekday_code, is_working_day, is_holiday, hour
     """)

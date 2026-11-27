@@ -1,14 +1,13 @@
-
-# Analyse Gold : demande de vélos par heure en fonction de bronze le temps que silver soit fini
+# Analyse Gold : demande de vélos par heure 
 
 def demand_by_hour(spark):
     return spark.sql("""
         WITH hourly_stats AS (
-            SELECT hr AS hour, COUNT(*) AS observations, SUM(cnt) AS total_rentals,
-                ROUND(AVG(cnt), 2) AS avg_rentals, MIN(cnt) AS min_rentals,
-                MAX(cnt) AS max_rentals, ROUND(STDDEV(cnt), 2) AS std_rentals
+            SELECT hour, COUNT(*) AS observations, SUM(total_rentals) AS total_rentals,
+                ROUND(AVG(total_rentals), 2) AS avg_rentals, MIN(total_rentals) AS min_rentals,
+                MAX(total_rentals) AS max_rentals, ROUND(STDDEV(total_rentals), 2) AS std_rentals
             FROM bike_hour
-            GROUP BY hr
+            GROUP BY hour
         )
         SELECT *, DENSE_RANK() OVER (ORDER BY avg_rentals DESC) AS demand_rank
         FROM hourly_stats

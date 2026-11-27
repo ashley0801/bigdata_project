@@ -1,36 +1,32 @@
-# Pipeline principal de la couche Gold en fonction de la couche Bronze le temps que Silver soit fini
+# Pipeline principal de la couche Gold à partir des données nettoyées de Silver
 
-import argparse
 from datetime import datetime
-from spark_session import create_spark_session, BUCKET, BRONZE_PATH, SILVER_PATH, GOLD_PATH
+from spark_session import create_spark_session, BUCKET, SILVER_PATH, GOLD_PATH
 from gold.demand_by_hour import demand_by_hour
 from gold.demand_by_season import demand_by_season, demand_by_month
 from gold.user_behavior import user_behavior
 from gold.weather_analysis import weather_analysis
 from gold.user_type_analysis import user_type_analysis
 
-parser = argparse.ArgumentParser()
-parser.add_argument("--preview-bronze", action="store_true", help="Tester les analyses sur Bronze")
-args = parser.parse_args()
-
 spark = create_spark_session("Bike-Sharing-Gold")
 
 try:
-    print("\n=== PIPELINE GOLD ===")
+    print("\n=== PIPELINE SILVER TO GOLD ===")
     print("Namespace :", BUCKET)
     print("Date et heure :", datetime.now().astimezone().isoformat())
     print("Version Spark :", spark.version)
 
-    if args.preview_bronze:
-        print("Mode : TEST BRONZE")
-        df_hour = spark.read.csv(f"{BRONZE_PATH}/hour.csv", header=True, inferSchema=True)
-    else:
-        print("Mode : PRODUCTION GOLD")
-        df_hour = spark.read.parquet(f"{SILVER_PATH}/hour")
+    # Lecture des données nettoyées dans Silver
+    df_hour = spark.read.parquet(f"{SILVER_PATH}/hour").cache()
 
-    df_hour.createOrReplaceTempView("bike_hour")
+    print("Source Silver :", f"{SILVER_PATH}/hour")
     print("Nombre d'observations :", df_hour.count())
+    print("Nombre d'heures reconstruites :", df_hour.filter("is_imputed = true").count())
 
+    # Création de la vue temporaire Spark SQL
+    df_hour.createOrReplaceTempView("bike_hour")
+
+    # Exécution des analyses Gold
     datasets = {
         "demand_by_hour": demand_by_hour(spark),
         "demand_by_season": demand_by_season(spark),
@@ -40,19 +36,24 @@ try:
         "user_type_analysis": user_type_analysis(spark)
     }
 
+    # Affichage et enregistrement des datasets Gold sur S3
     for name, df in datasets.items():
         print(f"\n=== {name} ===")
         df.show(50, truncate=False)
 
-        if not args.preview_bronze:
-            output_path = f"{GOLD_PATH}/{name}"
-            df.write.mode("overwrite").parquet(output_path)
-            print("Dataset enregistré :", output_path)
+        output_path = f"{GOLD_PATH}/{name}"
+        df.write.mode("overwrite").option("compression", "snappy").parquet(output_path)
 
-    if args.preview_bronze:
-        print("\nTest terminé : aucune écriture dans Gold.")
-    else:
-        print("\nPipeline Gold terminé.")
+        print("Dataset enregistré :", output_path)
+
+    df_hour.unpersist()
+
+    print("\n=== PIPELINE GOLD TERMINE ===")
+    print("Namespace :", BUCKET)
+    print("Date et heure :", datetime.now().astimezone().isoformat())
+    print("Nombre de datasets Gold :", len(datasets))
+    print("Destination Gold :", GOLD_PATH)
+    print("[SUCCESS] Pipeline Silver to Gold terminé")
 
 finally:
     spark.stop()
