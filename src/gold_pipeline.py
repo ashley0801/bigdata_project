@@ -7,6 +7,7 @@ from gold.demand_by_season import demand_by_season, demand_by_month
 from gold.user_behavior import user_behavior
 from gold.weather_analysis import weather_analysis
 from gold.user_type_analysis import user_type_analysis
+from gold.demand_by_weather import demand_by_weather
 
 spark = create_spark_session("Bike-Sharing-Gold")
 
@@ -33,7 +34,8 @@ try:
         "demand_by_month": demand_by_month(spark),
         "user_behavior": user_behavior(spark),
         "weather_analysis": weather_analysis(spark),
-        "user_type_analysis": user_type_analysis(spark)
+        "user_type_analysis": user_type_analysis(spark),
+        "demand_by_weather": demand_by_weather(spark)
     }
 
     # Affichage et enregistrement des datasets Gold sur S3

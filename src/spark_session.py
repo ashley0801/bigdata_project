@@ -15,7 +15,6 @@ def create_spark_session(app_name="Bike-Sharing"):
         SparkSession.builder
         .appName(app_name)
         .master("local[*]")
-
         # Configuration de l'accès S3
         .config(
             "spark.hadoop.fs.s3a.endpoint",

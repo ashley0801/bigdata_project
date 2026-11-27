@@ -28,7 +28,7 @@ Le dataset contient des données de location de vélos à Washington D.C., assoc
 
 ## 4. Problématique
 
-À quelles heures et dans quelles conditions météorologiques la demande de vélos est-elle la plus forte à Washington D.C. ?
+Comment la demande de vélos en libre-service à Washington D.C. varie-t-elle selon les facteurs temporels et météorologiques, et quelles différences observe-t-on entre les utilisateurs inscrits et occasionnels ?
 
 L'objectif est d'identifier les périodes de forte demande et d'analyser l'influence des conditions météorologiques sur le nombre de locations.
 
