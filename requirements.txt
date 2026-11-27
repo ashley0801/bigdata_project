@@ -1,7 +1,6 @@
-cat > requirements.txt <<'EOF'
 pandas>=2.2,<3
 matplotlib
 seaborn
 plotly
 ipykernel
-EOF
+duckdb
