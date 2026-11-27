@@ -4,6 +4,7 @@ import argparse
 from datetime import datetime
 from spark_session import create_spark_session, BUCKET, BRONZE_PATH, SILVER_PATH, GOLD_PATH
 from gold.demand_by_hour import demand_by_hour
+from gold.demand_by_season import demand_by_season, demand_by_month
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--preview-bronze", action="store_true", help="Tester les analyses sur Bronze")
@@ -27,7 +28,11 @@ try:
     df_hour.createOrReplaceTempView("bike_hour")
     print("Nombre d'observations :", df_hour.count())
 
-    datasets = {"demand_by_hour": demand_by_hour(spark)}
+    datasets = {
+        "demand_by_hour": demand_by_hour(spark),
+        "demand_by_season": demand_by_season(spark),
+        "demand_by_month": demand_by_month(spark)
+    }
 
     for name, df in datasets.items():
         print(f"\n=== {name} ===")

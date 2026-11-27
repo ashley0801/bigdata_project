@@ -1,0 +1,120 @@
+{
+    "execution_date": "2026-11-27T11:51:29.238497+00:00",
+    "source": "s3a://user-a-ohnona-ece/bigdata_project/bronze",
+    "datasets": {
+        "hour": {
+            "dataset": "hour.csv",
+            "total_rows": 17379,
+            "errors": {
+                "empty_dataset": 0,
+                "duplicate_rows": 0,
+                "duplicate_ids": 0,
+                "duplicate_time_keys": 0,
+                "inconsistent_totals": 0,
+                "negative_rentals": 0,
+                "inconsistent_calendar": 0,
+                "inconsistent_workingday": 0,
+                "null_instant": 0,
+                "null_dteday": 0,
+                "null_season": 0,
+                "null_yr": 0,
+                "null_mnth": 0,
+                "null_hr": 0,
+                "null_holiday": 0,
+                "null_weekday": 0,
+                "null_workingday": 0,
+                "null_weathersit": 0,
+                "null_temp": 0,
+                "null_atemp": 0,
+                "null_hum": 0,
+                "null_windspeed": 0,
+                "null_casual": 0,
+                "null_registered": 0,
+                "null_cnt": 0,
+                "out_of_bounds_temp": 0,
+                "out_of_bounds_atemp": 0,
+                "out_of_bounds_hum": 0,
+                "out_of_bounds_windspeed": 0,
+                "out_of_bounds_season": 0,
+                "out_of_bounds_weathersit": 0,
+                "out_of_bounds_mnth": 0,
+                "out_of_bounds_weekday": 0,
+                "out_of_bounds_yr": 0,
+                "out_of_bounds_holiday": 0,
+                "out_of_bounds_workingday": 0,
+                "out_of_bounds_hr": 0
+            },
+            "warnings": {
+                "zero_humidity": 22
+            },
+            "information": {
+                "zero_wind": 2180
+            },
+            "status": "PASS_WITH_WARNINGS"
+        },
+        "day": {
+            "dataset": "day.csv",
+            "total_rows": 731,
+            "errors": {
+                "empty_dataset": 0,
+                "duplicate_rows": 0,
+                "duplicate_ids": 0,
+                "duplicate_time_keys": 0,
+                "inconsistent_totals": 0,
+                "negative_rentals": 0,
+                "inconsistent_calendar": 0,
+                "inconsistent_workingday": 0,
+                "null_instant": 0,
+                "null_dteday": 0,
+                "null_season": 0,
+                "null_yr": 0,
+                "null_mnth": 0,
+                "null_holiday": 0,
+                "null_weekday": 0,
+                "null_workingday": 0,
+                "null_weathersit": 0,
+                "null_temp": 0,
+                "null_atemp": 0,
+                "null_hum": 0,
+                "null_windspeed": 0,
+                "null_casual": 0,
+                "null_registered": 0,
+                "null_cnt": 0,
+                "out_of_bounds_temp": 0,
+                "out_of_bounds_atemp": 0,
+                "out_of_bounds_hum": 0,
+                "out_of_bounds_windspeed": 0,
+                "out_of_bounds_season": 0,
+                "out_of_bounds_weathersit": 0,
+                "out_of_bounds_mnth": 0,
+                "out_of_bounds_weekday": 0,
+                "out_of_bounds_yr": 0,
+                "out_of_bounds_holiday": 0,
+                "out_of_bounds_workingday": 0
+            },
+            "warnings": {
+                "zero_humidity": 1
+            },
+            "information": {
+                "zero_wind": 0
+            },
+            "status": "PASS_WITH_WARNINGS"
+        }
+    },
+    "consistency": {
+        "errors": {
+            "inconsistent_days": 0,
+            "invalid_daily_coverage": 0
+        },
+        "warnings": {
+            "missing_time_slots": 165
+        },
+        "information": {
+            "expected_daily_slots": 731,
+            "expected_hourly_slots": 17544,
+            "affected_days": 76
+        },
+        "status": "PASS_WITH_WARNINGS"
+    },
+    "status": "PASS_WITH_WARNINGS"
+}
