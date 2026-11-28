@@ -1,9 +1,14 @@
 # Validation automatique de la qualité et de la cohérence des datasets Gold
 
+import sys
+from pathlib import Path
 from datetime import datetime
 from pyspark.sql import functions as F
 from pyspark.sql.window import Window
-from spark_session import create_spark_session, BUCKET, SILVER_PATH, GOLD_PATH
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from config.spark_session import create_spark_session, BUCKET, SILVER_PATH, GOLD_PATH  # noqa: E402
 
 spark = create_spark_session("Bike-Sharing-Gold-Validation")
 results = []

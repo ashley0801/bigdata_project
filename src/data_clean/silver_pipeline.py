@@ -5,9 +5,15 @@ Les codes saison suivent les dates observees (le README est incoherent).
 Les heures absentes sont reconstruites a zero sous l'hypothese que les
 comptages journaliers sont exhaustifs, apres validation de leur coherence.
 """
+import sys
+from pathlib import Path
 from pyspark.sql import functions as F
-from spark_session import create_spark_session, SILVER_PATH
-from data_quality import load_bronze, run_quality_checks
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from config.spark_session import create_spark_session, SILVER_PATH  # noqa: E402
+from data_clean.bronze_quality_checks import load_bronze, run_quality_checks  # noqa: E402
+
 
 METRICS = ["cnt", "casual", "registered"]
 CALENDAR = ["season", "yr", "mnth", "holiday", "weekday", "workingday"]

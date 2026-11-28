@@ -1,18 +1,20 @@
-
 """
 Contrôles automatisés de qualité des données Bronze.
 Bike Sharing Dataset.
 """
 
 import json
-from pathlib import Path
+import sys
 from datetime import datetime, timezone
+from pathlib import Path
 
 from pyspark.sql import functions as F
 
-from spark_session import create_spark_session, BRONZE_PATH
-from schemas import DAY_SCHEMA, HOUR_SCHEMA
+# Ajout du dossier src au chemin de recherche Python
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from config.schemas import DAY_SCHEMA, HOUR_SCHEMA  # noqa: E402
+from config.spark_session import BRONZE_PATH, create_spark_session  # noqa: E402
 
 METRICS = ["cnt", "casual", "registered"]
 
@@ -372,7 +374,7 @@ def main():
         print(json.dumps(report, indent=4))
 
         # Sauvegarde locale du rapport
-        project_root = Path(__file__).resolve().parent.parent
+        project_root = Path(__file__).resolve().parents[2]
 
         quality_dir = project_root / "quality"
         quality_dir.mkdir(exist_ok=True)

@@ -1,5 +1,5 @@
 {
-    "execution_date": "2026-11-27T11:51:29.238497+00:00",
+    "execution_date": "2026-11-28T16:48:29.879739+00:00",
     "source": "s3a://user-a-ohnona-ece/bigdata_project/bronze",
     "datasets": {
         "hour": {

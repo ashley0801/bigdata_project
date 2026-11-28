@@ -1,13 +1,18 @@
 # Pipeline principal de la couche Gold à partir des données nettoyées de Silver
 
+import sys
+from pathlib import Path
 from datetime import datetime
-from spark_session import create_spark_session, BUCKET, SILVER_PATH, GOLD_PATH
-from gold.demand_by_hour import demand_by_hour
-from gold.demand_by_season import demand_by_season, demand_by_month
-from gold.user_behavior import user_behavior
-from gold.weather_analysis import weather_analysis
-from gold.user_type_analysis import user_type_analysis
-from gold.demand_by_weather import demand_by_weather
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from config.spark_session import create_spark_session, BUCKET, SILVER_PATH, GOLD_PATH  # noqa: E402
+from gold.queries.demand_by_hour import demand_by_hour  # noqa: E402
+from gold.queries.demand_by_season import demand_by_season, demand_by_month  # noqa: E402
+from gold.queries.user_behavior import user_behavior  # noqa: E402
+from gold.queries.weather_analysis import weather_analysis  # noqa: E402
+from gold.queries.user_type_analysis import user_type_analysis  # noqa: E402
+from gold.queries.demand_by_weather import demand_by_weather  # noqa: E402
 
 spark = create_spark_session("Bike-Sharing-Gold")
 
