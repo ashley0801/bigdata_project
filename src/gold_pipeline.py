@@ -17,17 +17,19 @@ try:
     print("Date et heure :", datetime.now().astimezone().isoformat())
     print("Version Spark :", spark.version)
 
-    # Lecture des données nettoyées dans Silver
     df_hour = spark.read.parquet(f"{SILVER_PATH}/hour").cache()
+    df_day = spark.read.parquet(f"{SILVER_PATH}/day").cache()
 
-    print("Source Silver :", f"{SILVER_PATH}/hour")
-    print("Nombre d'observations :", df_hour.count())
+    print("\n=== SOURCES SILVER ===")
+    print("Source horaire :", f"{SILVER_PATH}/hour")
+    print("Source journalière :", f"{SILVER_PATH}/day")
+    print("Nombre d'observations horaires :", df_hour.count())
+    print("Nombre d'observations journalières :", df_day.count())
     print("Nombre d'heures reconstruites :", df_hour.filter("is_imputed = true").count())
 
-    # Création de la vue temporaire Spark SQL
     df_hour.createOrReplaceTempView("bike_hour")
+    df_day.createOrReplaceTempView("bike_day")
 
-    # Exécution des analyses Gold
     datasets = {
         "demand_by_hour": demand_by_hour(spark),
         "demand_by_season": demand_by_season(spark),
@@ -38,7 +40,6 @@ try:
         "demand_by_weather": demand_by_weather(spark)
     }
 
-    # Affichage et enregistrement des datasets Gold sur S3
     for name, df in datasets.items():
         print(f"\n=== {name} ===")
         df.show(50, truncate=False)
@@ -49,6 +50,7 @@ try:
         print("Dataset enregistré :", output_path)
 
     df_hour.unpersist()
+    df_day.unpersist()
 
     print("\n=== PIPELINE GOLD TERMINE ===")
     print("Namespace :", BUCKET)
