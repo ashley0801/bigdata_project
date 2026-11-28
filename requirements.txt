@@ -4,3 +4,4 @@ seaborn
 plotly
 ipykernel
 duckdb
+jupyter-server

@@ -74,8 +74,6 @@ aws s3 cp data/raw/hour.csv "$BRONZE_PATH/hour.csv"
 aws s3 ls "$BRONZE_PATH/" --recursive --human-readable --summarize
 ```
 
-### 6.5. Nettoyage et transformation — Silver
-
 #### Validation de la connexion Spark à S3
 
 Le fichier `src/spark_session.py` centralise la configuration de Spark, l'authentification S3 et les chemins des couches Bronze, Silver et Gold.
@@ -93,8 +91,31 @@ Le programme vérifie l'accès aux données Bronze et le nombre d'observations :
 
 Preuve d'exécution : `evidence/02_connexion_spark_s3.png`.
 
+### 6.5. Nettoyage et transformation — Silver
+
 ### 6.6. Agrégation et analyse — Gold
 
+### Visualisation des données Gold
+
+Ouvrir le notebook `src/notebooks/02_gold_visualization.ipynb` dans VS Code sur Onyxia.
+
+Les données Gold sont interrogées directement sur S3 avec DuckDB et visualisées avec Matplotlib et Seaborn.
+
+En cas d'erreur d'authentification S3 dans le notebook, vérifier les identifiants depuis le terminal :
+
+```bash
+aws s3 ls "s3://$KUBERNETES_NAMESPACE/bigdata_project/gold/"
+```
+
+Si le terminal accède à S3 mais pas le notebook, démarrer un serveur Jupyter depuis le terminal :
+
+```bash
+python -m jupyter_server --no-browser --ip=127.0.0.1 --port=8888
+```
+
+Dans VS Code, sélectionner **Select Another Kernel → Existing Jupyter Server**, renseigner l'URL générée, sélectionner le kernel Python et exécuter toutes les cellules.
+
+Les identifiants S3 et le token Jupyter ne doivent jamais être enregistrés dans le dépôt GitHub.
 
 
 ### 6.7. Redémarrage et réexécution du pipeline
